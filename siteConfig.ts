@@ -34,7 +34,7 @@ export const siteConfig = {
     playStore:
       'https://play.google.com/store/apps/details?id=com.dreamsoftware.vivere&pcampaignid=web_share',
     appStore: 'https://apps.apple.com/br/app/clube-vivere-cliente/id6805515913',
-    areaAssociado: 'https://www.clubedahora.com.br/vivere/entrar',
+    areaAssociado: 'https://clubevivere.clubedahora.com.br/dashboard/login',
     /**
      * Endereços opcionais de contratação direta por modalidade.
      * Enquanto permanecerem vazios, o fluxo direciona automaticamente
