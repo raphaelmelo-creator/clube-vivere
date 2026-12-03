@@ -74,7 +74,6 @@ const AppContent: React.FC = () => {
           composition={checkoutComposition}
           onBack={handleBackFromCheckout}
         />
-        <AdminPanel />
       </>
     );
   }
@@ -164,7 +163,6 @@ const AppContent: React.FC = () => {
 
       <Footer onSelectPlanCategory={setActivePlanCategory} />
       <WhatsAppButton />
-      <AdminPanel />
     </div>
   );
 };
