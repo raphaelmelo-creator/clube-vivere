@@ -10,7 +10,6 @@ import TrustSection from './components/TrustSection';
 import FaqSection from './components/FaqSection';
 import Footer from './components/Footer';
 import WhatsAppButton from './components/WhatsAppButton';
-import AdminPanel from './components/AdminPanel';
 import ContractCheckoutPage from './components/ContractCheckoutPage';
 import VivereBotanicalMotif from './components/VivereBotanicalMotif';
 import { SiteDataProvider, useSiteData } from './context/SiteDataContext';
