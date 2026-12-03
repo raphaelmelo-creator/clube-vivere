@@ -1,90 +1,179 @@
-
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
+import { ArrowRight } from 'lucide-react';
 import Header from './components/Header';
 import Hero from './components/Hero';
+import OptionalsShowcase from './components/OptionalsShowcase';
+import Pricing from './components/Pricing';
 import AppSection from './components/AppSection';
 import PartnersSection from './components/PartnersSection';
-import BenefitsSection from './components/BenefitsSection';
-import Pricing from './components/Pricing';
-import WhatsAppButton from './components/WhatsAppButton';
+import TrustSection from './components/TrustSection';
+import FaqSection from './components/FaqSection';
 import Footer from './components/Footer';
+import WhatsAppButton from './components/WhatsAppButton';
+import AdminPanel from './components/AdminPanel';
+import ContractCheckoutPage from './components/ContractCheckoutPage';
+import VivereBotanicalMotif from './components/VivereBotanicalMotif';
+import { SiteDataProvider, useSiteData } from './context/SiteDataContext';
+import { PlanFilter, SimulatedComposition } from './types';
 
-const App: React.FC = () => {
-  const playStoreUrl = "https://play.google.com/store/apps/details?id=com.clubedahora.vivere";
-  const appStoreUrl = "https://apps.apple.com/br/app/clube-vivere/id6755839154";
+const AppContent: React.FC = () => {
+  const { data, buildWhatsAppLink } = useSiteData();
+  const [activePlanCategory, setActivePlanCategory] =
+    useState<PlanFilter>('todos');
+  const [checkoutComposition, setCheckoutComposition] =
+    useState<SimulatedComposition | null>(null);
 
   useEffect(() => {
-    const observerOptions = {
-      root: null,
-      rootMargin: '0px',
-      threshold: 0.15
-    };
+    if (checkoutComposition) return;
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('active');
-        }
-      });
-    }, observerOptions);
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
 
     const elements = document.querySelectorAll('.reveal');
-    elements.forEach(el => observer.observe(el));
+
+    if (prefersReducedMotion || typeof IntersectionObserver === 'undefined') {
+      elements.forEach((el) => el.classList.add('active'));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        root: null,
+        rootMargin: '0px 0px -40px 0px',
+        threshold: 0.08,
+      }
+    );
+
+    elements.forEach((el) => observer.observe(el));
 
     return () => observer.disconnect();
-  }, []);
+  }, [checkoutComposition]);
+
+  const handleBackFromCheckout = () => {
+    setCheckoutComposition(null);
+    setTimeout(() => {
+      const simEl = document.getElementById('simulador');
+      if (simEl) {
+        simEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }, 60);
+  };
+
+  if (checkoutComposition) {
+    return (
+      <>
+        <ContractCheckoutPage
+          composition={checkoutComposition}
+          onBack={handleBackFromCheckout}
+        />
+        <AdminPanel />
+      </>
+    );
+  }
 
   return (
-    <div className="min-h-screen flex flex-col selection:bg-oliva-200 selection:text-oliva-900">
+    <div className="min-h-screen flex flex-col bg-canvas text-graphite-900">
       <Header />
-      
+
       <main className="flex-grow">
         <Hero />
-        
+
+        <OptionalsShowcase onSelectPlanCategory={setActivePlanCategory} />
+
+        <Pricing
+          activeCategory={activePlanCategory}
+          onCategoryChange={setActivePlanCategory}
+          onContractComposition={setCheckoutComposition}
+        />
+
         <AppSection />
-        
+
         <PartnersSection />
 
-        <BenefitsSection />
-        
-        <Pricing />
+        <TrustSection />
 
-        {/* Call to Action Final */}
-        <section className="py-24 px-4 bg-oliva-700">
-          <div className="reveal max-w-4xl mx-auto text-center text-white space-y-8">
-            <h2 className="text-4xl md:text-5xl font-extrabold leading-tight">
-              Pronto para economizar de verdade?
-            </h2>
-            <p className="text-xl opacity-90 font-medium">
-              Escolha seu plano individual, baixe o app <strong>Clube Vivere</strong> e comece a aproveitar os benefícios hoje mesmo. Pagamento via Pix, Cartão ou Boleto.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a 
-                href={appStoreUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-white text-oliva-700 px-10 py-5 rounded-2xl text-xl font-bold shadow-2xl hover:bg-oliva-50 transition-all scale-100 hover:scale-105 active:scale-95"
-              >
-                App Store
-              </a>
-              <a 
-                href={playStoreUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-white text-oliva-700 px-10 py-5 rounded-2xl text-xl font-bold shadow-2xl hover:bg-oliva-50 transition-all scale-100 hover:scale-105 active:scale-95"
-              >
-                Google Play
-              </a>
+        <FaqSection />
+
+        {/* Quiet Editorial Conversion Band */}
+        <section className="py-20 md:py-24 bg-canvas border-t border-canvas-border">
+          <div className="reveal max-w-5xl mx-auto px-5 sm:px-8">
+            <div className="relative overflow-hidden rounded-2xl bg-marsala-700 text-white px-7 py-12 sm:px-12 sm:py-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+              {/* Signature Vivere botanical tree & leaves watermark (inspired by brand manual) */}
+              <VivereBotanicalMotif
+                variant="tree"
+                className="pointer-events-none select-none absolute -bottom-12 -left-10 w-64 sm:w-80 text-white/[0.08]"
+              />
+              <VivereBotanicalMotif
+                variant="leaves"
+                className="pointer-events-none select-none hidden sm:block absolute -top-6 right-44 w-48 text-champagne-200/[0.10]"
+              />
+
+              <div className="relative z-10 space-y-3 max-w-xl">
+                <p className="inline-flex items-center gap-2 text-xs font-medium text-champagne-200">
+                  <VivereBotanicalMotif
+                    variant="icon"
+                    className="w-4 h-4 text-champagne-300 shrink-0"
+                  />
+                  <span>
+                    {data.brand.name} · {data.brand.concept}
+                  </span>
+                </p>
+                <h2 className="font-display font-bold text-2xl sm:text-3xl md:text-4xl leading-[1.14] tracking-[-0.02em] text-balance">
+                  Pronto para escolher o plano ideal para você e sua família?
+                </h2>
+                <p className="text-sm sm:text-base text-white/85 leading-relaxed">
+                  Fale com a equipe do Clube Vivere ou baixe o aplicativo para
+                  começar a aproveitar seus benefícios com praticidade.
+                </p>
+              </div>
+
+              <div className="relative z-10 flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
+                <a
+                  href={buildWhatsAppLink(
+                    'Olá! Quero conhecer os planos do Clube Vivere e fazer minha assinatura.'
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group min-h-[48px] inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg bg-white text-graphite-950 hover:bg-champagne-50 text-sm font-semibold transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-300"
+                >
+                  <span>Falar com o atendimento</span>
+                  <ArrowRight
+                    className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </a>
+                <a
+                  href="#aplicativo"
+                  className="min-h-[46px] inline-flex items-center justify-center px-7 py-3 rounded-lg border border-white/25 hover:bg-white/10 text-white text-sm font-medium transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-300"
+                >
+                  Baixar o aplicativo
+                </a>
+              </div>
             </div>
-            <p className="font-slogan text-3xl text-oliva-200 mt-8">Porque viver é pra sempre.</p>
           </div>
         </section>
       </main>
 
-      <Footer />
+      <Footer onSelectPlanCategory={setActivePlanCategory} />
       <WhatsAppButton />
+      <AdminPanel />
     </div>
   );
 };
+
+const App: React.FC = () => (
+  <SiteDataProvider>
+    <AppContent />
+  </SiteDataProvider>
+);
 
 export default App;

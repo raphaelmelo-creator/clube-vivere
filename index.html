@@ -3,63 +3,179 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Clube Vivere</title>
+    <title>Clube Vivere — Celebrando Vidas</title>
+    <meta
+      name="description"
+      content="Saúde, vantagens exclusivas e proteção para você e quem faz parte da sua vida. Conheça os planos Cuidado e Proteção do Clube Vivere."
+    />
+    <meta property="og:title" content="Clube Vivere — Celebrando Vidas" />
+    <meta
+      property="og:description"
+      content="Telemedicina, especialidades médicas, clube de vantagens e assistência funerária reunidos em uma experiência moderna e confiável."
+    />
+    <meta property="og:type" content="website" />
+
+    <!-- Força HTTPS -->
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
     <script>
       window.tailwind.config = {
         theme: {
           extend: {
+            fontFamily: {
+              display: ['Manrope', 'sans-serif'],
+              sans: ['Plus Jakarta Sans', 'sans-serif'],
+            },
             colors: {
-              oliva: {
-                50: '#f7f8f2',
-                100: '#edf0e2',
-                200: '#dbe1c5',
-                300: '#c2cd9d',
-                400: '#a6b472',
-                500: '#8a994f',
-                600: '#6d7a3c',
-                700: '#525c2f',
-                800: '#3a4123',
-                900: '#2b311b',
-                950: '#1a1e10',
+              canvas: {
+                DEFAULT: '#FAF9F5',
+                pure: '#FFFFFF',
+                subtle: '#F2F3EA',
+                border: '#E2E4D6',
               },
-              cana: {
-                DEFAULT: '#cbd5a1',
-                light: '#e2e8c0'
-              }
-            }
-          }
+              graphite: {
+                950: '#171B0E',
+                900: '#232815',
+                800: '#30371E',
+                700: '#424B2B',
+                600: '#555E42',
+                500: '#6D755C',
+                400: '#8F9680',
+                300: '#BBC0AE',
+              },
+              marsala: {
+                50: '#F5F7EE',
+                100: '#E7ECD6',
+                200: '#CED7AE',
+                500: '#728137',
+                600: '#5D6B2B',
+                700: '#4A5622',
+                800: '#3A441A',
+                900: '#2A3213',
+              },
+              olive: {
+                50: '#F5F7EE',
+                100: '#E7ECD6',
+                200: '#CED7AE',
+                300: '#B0BE79',
+                400: '#8FA04E',
+                500: '#728137',
+                600: '#5D6B2B',
+                700: '#4A5622',
+                800: '#3A441A',
+                900: '#2A3213',
+              },
+              champagne: {
+                50: '#F8F9F1',
+                100: '#EEF1DE',
+                200: '#DCE2BC',
+                300: '#C5CE96',
+                400: '#A9B46E',
+                500: '#8A964D',
+                600: '#6C7836',
+              },
+            },
+            transitionTimingFunction: {
+              editorial: 'cubic-bezier(0.16, 1, 0.3, 1)',
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      :root {
+        color-scheme: light;
+      }
+
+      body {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        background-color: #faf9f5;
+        color: #232815;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      h1, h2, h3, h4, .font-display {
+        font-family: 'Manrope', sans-serif;
+      }
+
+      section {
+        scroll-margin-top: 88px;
+      }
+
+      .text-balance {
+        text-wrap: balance;
+      }
+
+      .tabular-nums {
+        font-variant-numeric: tabular-nums;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(18px);
+        transition:
+          opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+          transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .hero-enter {
+        animation: heroFadeUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+
+      .hero-enter-delay {
+        animation: heroFadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+      }
+
+      @keyframes heroFadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
         }
       }
-    </script>
-    <style>
-      body { font-family: 'Plus Jakarta Sans', sans-serif; }
-      .font-slogan { font-family: 'Caveat', cursive; }
-      .bg-vivere-gradient { background: linear-gradient(180deg, #edf0e2 0%, #ffffff 100%); }
-      .glass { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); }
-      .leaf-pattern { background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5c-5 0-9 4-9 9 0 5 4 9 9 9s9-4 9-9c0-5-4-9-9-9zm-15 15c-5 0-9 4-9 9 0 5 4 9 9 9s9-4 9-9c0-5-4-9-9-9zm30 0c-5 0-9 4-9 9 0 5 4 9 9 9s9-4 9-9c0-5-4-9-9-9z' fill='%238a994f' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E"); }
-      section { scroll-margin-top: 100px; }
-      .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
-      .reveal.active { opacity: 1; transform: translateY(0); }
-      .no-scrollbar::-webkit-scrollbar { display: none; }
-      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .reveal,
+        .hero-enter,
+        .hero-enter-delay {
+          opacity: 1 !important;
+          transform: none !important;
+          animation: none !important;
+          transition: none !important;
+        }
+      }
     </style>
-  <script type="importmap">
-{
-  "imports": {
-    "react": "https://esm.sh/react@^19.2.4",
-    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
-    "react/": "https://esm.sh/react@^19.2.4/",
-    "@google/genai": "https://esm.sh/@google/genai@^1.41.0",
-    "vite": "https://esm.sh/vite@^7.3.1",
-    "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.4"
-  }
-}
-</script>
-<link rel="stylesheet" href="/index.css">
-</head>
-  <body class="bg-oliva-50 text-oliva-900 leaf-pattern overflow-x-hidden">
+  </head>
+  <body class="bg-canvas text-graphite-900 overflow-x-hidden selection:bg-marsala-100 selection:text-marsala-800">
     <div id="root"></div>
     <script type="module" src="/index.tsx"></script>
   </body>

@@ -1,109 +1,152 @@
-
-import React, { useState, useEffect } from 'react';
-
-const banners = [
-  {
-    id: 1,
-    tag: "🍃 Economia Inteligente",
-    title: "Vivere: Onde o benefício é para sempre.",
-    desc: "Descontos reais que fazem a diferença no seu dia a dia. Lojas, lazer e gastronomia com a curadoria Clube Vivere.",
-    bgClass: "from-oliva-100 to-oliva-50",
-    image: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&q=80&w=1000",
-    ctaText: "Ver Descontos",
-    link: "#beneficios"
-  },
-  {
-    id: 2,
-    tag: "🩺 Telemedicina",
-    title: "Cuidado e saúde sem fronteiras.",
-    desc: "Acesso médico especializado 24 horas por dia. Prescrições digitais e atendimento humano via vídeo.",
-    bgClass: "from-oliva-200 to-oliva-100",
-    image: "https://images.unsplash.com/photo-1584432810601-6c7f27d2362b?auto=format&fit=crop&q=80&w=1000",
-    ctaText: "Conhecer Planos",
-    link: "#planos"
-  },
-  {
-    id: 3,
-    tag: "🐾 TeleVet",
-    title: "Seu pet merece o melhor cuidado.",
-    desc: "Orientação veterinária online ilimitada para cães e gatos. Tranquilidade para você e saúde para seu amigo.",
-    bgClass: "from-cana-light to-oliva-100",
-    image: "https://images.unsplash.com/photo-1535268647677-300dbf3d78d1?auto=format&fit=crop&q=80&w=1000",
-    ctaText: "Proteger meu Pet",
-    link: "#app"
-  }
-];
+import React, { useEffect, useMemo, useState } from 'react';
+import { ArrowRight, ArrowDown } from 'lucide-react';
+import heroFullscreenImg from '../src/assets/images/hero_vivere_family_1796286759515.jpg';
+import { useSiteData } from '../context/SiteDataContext';
+import VivereBotanicalMotif from './VivereBotanicalMotif';
 
 const Hero: React.FC = () => {
-  const [current, setCurrent] = useState(0);
+  const { data } = useSiteData();
+  const [imgError, setImgError] = useState(false);
+
+  const heroSrc = data.media.heroImageUrl.trim() || heroFullscreenImg;
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrent((prev) => (prev + 1) % banners.length);
-    }, 8000);
-    return () => clearInterval(timer);
-  }, []);
+    setImgError(false);
+  }, [heroSrc]);
+
+  const lowestMonthlyPrice = useMemo(() => {
+    const numeric = data.plans
+      .map((p) => p.monthlyPrice)
+      .filter((v): v is number => typeof v === 'number' && v > 0);
+    if (numeric.length === 0) return null;
+    return Math.min(...numeric).toLocaleString('pt-BR', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    });
+  }, [data.plans]);
 
   return (
-    <section id="inicio" className="relative min-h-[95vh] md:h-[90vh] overflow-hidden pt-32 md:pt-48 pb-12 md:pb-0">
-      {banners.map((banner, index) => (
-        <div
-          key={banner.id}
-          className={`absolute inset-0 transition-all duration-1000 ease-in-out bg-gradient-to-b ${banner.bgClass} ${
-            index === current ? 'opacity-100' : 'opacity-0 pointer-events-none'
-          }`}
-        >
-          <div className="max-w-7xl mx-auto h-full px-4 flex flex-col md:grid md:grid-cols-2 gap-8 md:gap-12 items-center justify-center">
-            <div className={`space-y-6 md:space-y-8 text-center md:text-left transition-all duration-700 delay-300 order-1 ${
-              index === current ? 'translate-x-0 opacity-100' : '-translate-x-10 opacity-0'
-            }`}>
-              <div className="inline-flex items-center gap-2 bg-white/40 backdrop-blur-md text-oliva-800 px-5 py-2 rounded-full text-sm font-bold shadow-sm border border-white/20">
-                {banner.tag}
-              </div>
-              <h1 className="text-4xl md:text-7xl font-extrabold text-oliva-950 leading-[1.1] md:leading-[1.05]">
-                {banner.title}
-              </h1>
-              <p className="text-base md:text-xl text-oliva-800/80 max-w-xl mx-auto md:mx-0 leading-relaxed font-medium">
-                {banner.desc}
-              </p>
-              <div className="pt-4">
-                <a 
-                  href={banner.link}
-                  className="inline-block bg-oliva-900 text-white px-10 py-4 rounded-2xl font-black text-lg shadow-2xl hover:bg-black transition-all transform hover:-translate-y-1 active:scale-95"
-                >
-                  {banner.ctaText}
-                </a>
-              </div>
-            </div>
+    <section
+      id="inicio"
+      className="relative min-h-[100svh] w-full flex flex-col justify-between bg-graphite-950 text-white overflow-hidden"
+    >
+      {/* Full-Screen Editorial Photograph */}
+      <div className="absolute inset-0">
+        {!imgError ? (
+          <img
+            src={heroSrc}
+            alt="Família reunida em um momento acolhedor ao pôr do sol em uma varanda contemporânea"
+            referrerPolicy="no-referrer"
+            loading="eager"
+            onError={() => setImgError(true)}
+            className="w-full h-full object-cover object-[72%_center] md:object-[62%_center] lg:object-center"
+          />
+        ) : (
+          <div className="w-full h-full bg-gradient-to-br from-graphite-950 via-graphite-900 to-marsala-900" />
+        )}
 
-            <div className={`relative w-full max-w-[320px] md:max-w-none mx-auto order-2 transition-all duration-1000 delay-500 ${
-              index === current ? 'scale-100 opacity-100' : 'scale-95 opacity-0'
-            }`}>
-              {/* Reduzido blur de 120px para 60px para economia de GPU */}
-              <div className="absolute -inset-10 md:-inset-20 bg-oliva-400/10 blur-[60px] rounded-full"></div>
-              <div className="relative">
-                <img 
-                  src={banner.image} 
-                  loading={index === 0 ? "eager" : "lazy"}
-                  className="rounded-[2.5rem] md:rounded-[4rem] shadow-2xl border-4 md:border-[12px] border-white/80 object-cover aspect-[4/3] w-full"
-                  alt={banner.title}
-                />
-              </div>
-            </div>
+        {/* Measured directional scrim for high-contrast left-side typography while preserving the sunlit scene on the right */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-graphite-950/90 via-graphite-950/60 to-graphite-950/15 md:from-graphite-950/85 md:via-graphite-950/45 md:to-transparent"
+        />
+        {/* Subtle top & bottom scrims for transparent header and bottom anchor bar */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-graphite-950/65 to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-graphite-950/80 via-graphite-950/35 to-transparent"
+        />
+      </div>
+
+      {/* Top Spacer matching fixed Header */}
+      <div className="h-[72px] shrink-0" aria-hidden="true" />
+
+      {/* Left-Lateral Editorial Statement */}
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 py-14 md:py-20 my-auto">
+        <div className="max-w-xl space-y-6 md:space-y-7 hero-enter">
+          {/* Quiet unboxed kicker */}
+          <div className="flex items-center gap-2.5 text-xs sm:text-sm font-medium text-white/85 tracking-wide">
+            <VivereBotanicalMotif
+              variant="icon"
+              className="w-5 h-5 text-champagne-300 shrink-0"
+            />
+            <span>{data.brand.name}</span>
+            <span aria-hidden="true">·</span>
+            <span className="text-champagne-200 font-semibold">
+              {data.brand.concept}
+            </span>
+          </div>
+
+          <h1 className="font-display font-bold text-[clamp(2.35rem,4.5vw,3.95rem)] leading-[1.06] tracking-[-0.025em] text-white text-balance">
+            {data.copy.heroTitle}
+          </h1>
+
+          <p className="text-base md:text-lg text-white/85 leading-[1.65] max-w-md font-normal tracking-[0.005em]">
+            {data.copy.heroSubtitle}
+          </p>
+
+          {/* Primary & Secondary Actions */}
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+            <a
+              href="#planos"
+              className="group min-h-[50px] inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-lg bg-marsala-600 hover:bg-marsala-500 text-white text-sm font-semibold transition-all duration-150 ease-editorial whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-300 focus-visible:ring-offset-2 focus-visible:ring-offset-graphite-950"
+            >
+              <span>Conhecer nossos planos</span>
+              <ArrowRight
+                className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
+            </a>
+
+            <a
+              href="#beneficios"
+              className="min-h-[50px] inline-flex items-center justify-center px-6 py-3.5 rounded-lg bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white border border-white/30 text-sm font-semibold transition-colors duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-300 focus-visible:ring-offset-2 focus-visible:ring-offset-graphite-950"
+            >
+              Explorar benefícios
+            </a>
           </div>
         </div>
-      ))}
+      </div>
 
-      <div className="absolute bottom-8 md:bottom-12 left-1/2 -translate-x-1/2 flex gap-3 md:gap-4 z-10">
-        {banners.map((_, i) => (
-          <button
-            key={i}
-            onClick={() => setCurrent(i)}
-            className={`transition-all duration-500 rounded-full h-2 md:h-3 ${
-              current === i ? 'w-12 md:w-16 bg-oliva-700' : 'w-2 md:w-3 bg-oliva-300 hover:bg-oliva-400'
-            }`}
-          />
-        ))}
+      {/* Quiet Bottom Anchor Bar */}
+      <div className="relative z-10 w-full border-t border-white/15">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-white/80">
+            <span className="font-medium text-white">Cuidado e Saúde</span>
+            <span aria-hidden="true" className="text-white/35">
+              ·
+            </span>
+            <span className="font-medium text-white">Clube de Vantagens</span>
+            <span aria-hidden="true" className="text-white/35">
+              ·
+            </span>
+            <span className="font-medium text-white">Proteção Funerária</span>
+            {lowestMonthlyPrice && (
+              <>
+                <span
+                  aria-hidden="true"
+                  className="hidden md:inline text-white/35"
+                >
+                  ·
+                </span>
+                <span className="hidden md:inline text-champagne-200 tabular-nums">
+                  Planos a partir de R$ {lowestMonthlyPrice}/mês
+                </span>
+              </>
+            )}
+          </div>
+
+          <a
+            href="#beneficios"
+            className="hidden sm:inline-flex items-center gap-2 text-xs font-medium text-white/75 hover:text-white transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-300 rounded-sm"
+          >
+            <span>Explorar</span>
+            <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />
+          </a>
+        </div>
       </div>
     </section>
   );

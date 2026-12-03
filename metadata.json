@@ -1,5 +1,8 @@
 {
   "name": "Clube Vivere - Benefícios Exclusivos",
   "description": "Uma plataforma moderna de clube de benefícios oferecendo descontos exclusivos, telemedicina, telepet e economia real para o seu dia a dia.",
-  "requestFramePermissions": []
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }

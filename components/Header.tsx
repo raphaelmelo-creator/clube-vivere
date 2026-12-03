@@ -1,76 +1,214 @@
-
-import React, { useState } from 'react';
-import { siteConfig } from '../siteConfig';
+import React, { useEffect, useState } from 'react';
+import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { useSiteData } from '../context/SiteDataContext';
+import BrandLogo from './BrandLogo';
 
 const Header: React.FC = () => {
+  const { data, buildWhatsAppLink } = useSiteData();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const whatsappUrl = `https://wa.me/${siteConfig.contact.whatsapp}`;
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 32);
+    };
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsMenuOpen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isMenuOpen]);
+
+  const closeMenu = () => setIsMenuOpen(false);
+  const whatsappUrl = buildWhatsAppLink(
+    'Olá! Gostaria de falar com o atendimento do Clube Vivere.'
+  );
+
+  const isLightSurface = isScrolled || isMenuOpen;
 
   return (
-    <header className="fixed top-0 left-0 w-full z-50 bg-oliva-900/95 backdrop-blur-md border-b border-oliva-800 shadow-xl">
-      <div className="max-w-7xl mx-auto px-4 h-20 md:h-24 flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <div className="flex flex-col items-center h-10 md:h-12">
-            <img src={siteConfig.brand.logoUrl} className="h-full object-contain brightness-0 invert" alt={siteConfig.brand.name} />
-            <span className="font-slogan text-[10px] md:text-xs text-oliva-200 tracking-wide mt-1">{siteConfig.brand.slogan}</span>
-          </div>
-        </div>
-
-        <div className="hidden lg:flex items-center gap-8">
-          <nav className="flex items-center gap-6 font-semibold text-oliva-50">
-            <a href="#inicio" className="hover:text-cana transition-colors text-sm uppercase tracking-wider">Início</a>
-            <a href="#beneficios" className="hover:text-cana transition-colors text-sm uppercase tracking-wider">Benefícios</a>
-            <a href="#planos" className="hover:text-cana transition-colors text-sm uppercase tracking-wider">Planos</a>
-            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="hover:text-cana transition-colors flex items-center gap-1 text-sm uppercase tracking-wider">
-              Suporte
-            </a>
-          </nav>
-
-          <div className="flex items-center gap-3 border-l border-oliva-800 pl-8">
-            <a 
-              href={siteConfig.links.areaAssociado} 
-              className="text-oliva-100 hover:text-white transition-colors flex items-center gap-2 text-sm font-bold border border-oliva-700 px-5 py-2.5 rounded-full hover:bg-oliva-800"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-              </svg>
-              Área do Associado
-            </a>
-            <a href="#planos" className="bg-cana text-oliva-950 px-7 py-2.5 rounded-full font-black hover:bg-white transition-all shadow-lg text-sm whitespace-nowrap">
-              Assine Agora
-            </a>
-          </div>
-        </div>
-
-        <button 
-          className="lg:hidden text-oliva-50 p-2"
-          onClick={() => setIsMenuOpen(!isMenuOpen)}
+    <header
+      className={`fixed top-0 left-0 w-full z-50 transition-all duration-200 ease-editorial ${
+        isLightSurface
+          ? 'bg-canvas-pure/95 backdrop-blur-md border-b border-canvas-border'
+          : 'bg-transparent border-b border-white/10'
+      }`}
+    >
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 h-[72px] flex items-center justify-between gap-8">
+        {/* Zone 1: Original brand mark */}
+        <a
+          href="#inicio"
+          aria-label={`${data.brand.name} — Início`}
+          className="inline-flex items-center whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marsala-600 focus-visible:ring-offset-4 rounded-sm"
         >
-          <svg xmlns="http://www.w3.org/2000/svg" className="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={isMenuOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"} />
-          </svg>
-        </button>
+          <BrandLogo
+            variant={isLightSurface ? 'dark' : 'light'}
+            className="h-8 md:h-9"
+          />
+        </a>
+
+        {/* Zone 2: Clean single-line navigation */}
+        <nav
+          aria-label="Navegação principal"
+          className={`hidden lg:flex items-center gap-7 text-sm font-medium transition-colors duration-200 ${
+            isLightSurface ? 'text-graphite-600' : 'text-white/85'
+          }`}
+        >
+          <a
+            href="#beneficios"
+            className={`transition-colors duration-150 whitespace-nowrap shrink-0 py-1 border-b border-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marsala-600 rounded-sm ${
+              isLightSurface
+                ? 'hover:text-graphite-950 hover:border-champagne-400'
+                : 'hover:text-white hover:border-champagne-300'
+            }`}
+          >
+            Benefícios
+          </a>
+          <a
+            href="#planos"
+            className={`transition-colors duration-150 whitespace-nowrap shrink-0 py-1 border-b border-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marsala-600 rounded-sm ${
+              isLightSurface
+                ? 'hover:text-graphite-950 hover:border-champagne-400'
+                : 'hover:text-white hover:border-champagne-300'
+            }`}
+          >
+            Planos
+          </a>
+          <a
+            href="#aplicativo"
+            className={`transition-colors duration-150 whitespace-nowrap shrink-0 py-1 border-b border-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marsala-600 rounded-sm ${
+              isLightSurface
+                ? 'hover:text-graphite-950 hover:border-champagne-400'
+                : 'hover:text-white hover:border-champagne-300'
+            }`}
+          >
+            Aplicativo
+          </a>
+          <a
+            href="#duvidas"
+            className={`transition-colors duration-150 whitespace-nowrap shrink-0 py-1 border-b border-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marsala-600 rounded-sm ${
+              isLightSurface
+                ? 'hover:text-graphite-950 hover:border-champagne-400'
+                : 'hover:text-white hover:border-champagne-300'
+            }`}
+          >
+            Dúvidas
+          </a>
+          <a
+            href={data.links.areaAssociado}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`inline-flex items-center gap-1 transition-colors duration-150 whitespace-nowrap shrink-0 py-1 border-b border-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marsala-600 rounded-sm ${
+              isLightSurface
+                ? 'hover:text-graphite-950 hover:border-champagne-400'
+                : 'hover:text-white hover:border-champagne-300'
+            }`}
+          >
+            Área do Associado
+            <ArrowUpRight
+              className={`w-3.5 h-3.5 ${
+                isLightSurface ? 'text-graphite-400' : 'text-white/70'
+              }`}
+              aria-hidden="true"
+            />
+          </a>
+        </nav>
+
+        {/* Zone 3: Single primary action + mobile trigger */}
+        <div className="flex items-center gap-3 shrink-0">
+          <a
+            href="#planos"
+            className={`hidden lg:inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${
+              isLightSurface
+                ? 'text-white bg-marsala-600 hover:bg-marsala-700 focus-visible:ring-marsala-600'
+                : 'text-graphite-950 bg-white hover:bg-champagne-50 focus-visible:ring-champagne-300 focus-visible:ring-offset-graphite-950'
+            }`}
+          >
+            Conhecer planos
+          </a>
+
+          <button
+            type="button"
+            onClick={() => setIsMenuOpen((prev) => !prev)}
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-navigation"
+            aria-label={isMenuOpen ? 'Fechar menu' : 'Abrir menu'}
+            className={`lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marsala-600 ${
+              isLightSurface
+                ? 'text-graphite-800 hover:bg-canvas-subtle'
+                : 'text-white hover:bg-white/10'
+            }`}
+          >
+            {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+        </div>
       </div>
 
+      {/* Mobile Navigation Drawer */}
       {isMenuOpen && (
-        <div className="lg:hidden bg-oliva-900 border-b border-oliva-800 animate-in fade-in slide-in-from-top-4 duration-300">
-          <nav className="flex flex-col p-6 gap-5 font-bold text-oliva-50 uppercase tracking-widest text-sm">
-            <a href="#inicio" onClick={() => setIsMenuOpen(false)}>Início</a>
-            <a href="#beneficios" onClick={() => setIsMenuOpen(false)}>Benefícios</a>
-            <a href="#planos" onClick={() => setIsMenuOpen(false)}>Planos</a>
-            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" onClick={() => setIsMenuOpen(false)}>Suporte</a>
-            
-            <div className="h-px bg-oliva-800 my-2"></div>
-            
-            <a href={siteConfig.links.areaAssociado} onClick={() => setIsMenuOpen(false)} className="flex items-center gap-2 text-white bg-oliva-800 p-4 rounded-2xl justify-center normal-case tracking-normal">
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-              </svg>
-              Área do Associado
-            </a>
-            <a href="#planos" onClick={() => setIsMenuOpen(false)} className="bg-cana text-oliva-950 w-full py-4 rounded-2xl font-black shadow-xl text-center">
-              Assine Agora
-            </a>
+        <div
+          id="mobile-navigation"
+          className="lg:hidden bg-canvas-pure border-b border-canvas-border"
+        >
+          <nav
+            aria-label="Navegação mobile"
+            className="max-w-7xl mx-auto px-5 py-6 flex flex-col gap-1"
+          >
+            {[
+              { label: 'Início', href: '#inicio' },
+              { label: 'Benefícios', href: '#beneficios' },
+              { label: 'Planos', href: '#planos' },
+              { label: 'Aplicativo', href: '#aplicativo' },
+              { label: 'Sobre o Vivere', href: '#sobre' },
+              { label: 'Perguntas Frequentes', href: '#duvidas' },
+            ].map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={closeMenu}
+                className="min-h-[44px] flex items-center text-base font-medium text-graphite-800 hover:text-marsala-600 transition-colors border-b border-canvas-subtle last:border-b-0"
+              >
+                {item.label}
+              </a>
+            ))}
+
+            <div className="pt-5 mt-3 border-t border-canvas-border flex flex-col gap-3">
+              <a
+                href="#planos"
+                onClick={closeMenu}
+                className="min-h-[46px] w-full inline-flex items-center justify-center px-5 py-3 rounded-lg bg-marsala-600 hover:bg-marsala-700 text-white text-sm font-semibold transition-colors"
+              >
+                Conhecer nossos planos
+              </a>
+              <div className="grid grid-cols-2 gap-3">
+                <a
+                  href={data.links.areaAssociado}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={closeMenu}
+                  className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg border border-canvas-border text-graphite-800 text-sm font-medium hover:bg-canvas-subtle transition-colors"
+                >
+                  Associado
+                  <ArrowUpRight className="w-3.5 h-3.5 text-graphite-400" aria-hidden="true" />
+                </a>
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={closeMenu}
+                  className="min-h-[44px] inline-flex items-center justify-center px-4 py-2.5 rounded-lg border border-canvas-border text-graphite-800 text-sm font-medium hover:bg-canvas-subtle transition-colors"
+                >
+                  Atendimento
+                </a>
+              </div>
+            </div>
           </nav>
         </div>
       )}
