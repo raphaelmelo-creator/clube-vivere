@@ -227,15 +227,7 @@ const Footer: React.FC<FooterProps> = ({ onSelectPlanCategory }) => {
               >
                 Termos de Uso
               </button>
-              <span aria-hidden="true">·</span>
-              <button
-                type="button"
-                onClick={openAdmin}
-                className="inline-flex items-center gap-1.5 text-graphite-400 hover:text-champagne-300 transition-colors focus-visible:outline-none focus-visible:underline"
-              >
-                <Settings2 className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Painel Admin</span>
-              </button>
+              
             </div>
           </div>
         </div>
